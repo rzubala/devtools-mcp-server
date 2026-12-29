@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: devtools-mcp-server
+  main:
+    banner-mode: off
+    web-application-type: none
+  ai:
+    mcp:
+      server:
+        name: devtools-mcp-server
+        version: 0.1.0
+        type: sync
+        stdio: true
+        request-timeout: 120s
+        instructions: >
+          Developer tools. query_database runs read-only SQL against a PostgreSQL database
+          (possibly behind a VPN; use check_connectivity when a connection fails, and
+          describe_schema to discover tables and columns before writing queries).
+          get_jira_issue reads a Jira issue with its comments and attachment list;
+          get_jira_attachment fetches a single attachment by id.
+
+logging:
+  file:
+    name: ${DEVTOOLS_MCP_LOG_FILE:${java.io.tmpdir}/devtools-mcp-server.log}
+
+devtools:
+  db:
+    url: ${DB_URL:}
+    username: ${DB_USER:}
+    password: ${DB_PASSWORD:}
+    connect-timeout: ${DB_CONNECT_TIMEOUT:5s}
+    statement-timeout: ${DB_STATEMENT_TIMEOUT:30s}
+    max-rows: ${DB_MAX_ROWS:200}
+    max-cell-length: ${DB_MAX_CELL_LENGTH:2000}
+  jira:
+    base-url: ${JIRA_BASE_URL:}
+    email: ${JIRA_EMAIL:}
+    api-token: ${JIRA_API_TOKEN:}
+    download-dir: ${JIRA_DOWNLOAD_DIR:${java.io.tmpdir}/devtools-mcp-server/jira}
+    request-timeout: ${JIRA_REQUEST_TIMEOUT:30s}
+    max-comments: ${JIRA_MAX_COMMENTS:200}
+    max-inline-bytes: ${JIRA_MAX_INLINE_BYTES:4000000}
+    max-inline-text-chars: ${JIRA_MAX_INLINE_TEXT_CHARS:50000}

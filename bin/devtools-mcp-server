@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ENV_FILE="${DEVTOOLS_MCP_ENV_FILE:-$HOME/.config/devtools-mcp-server/env}"
+if [[ -f "$ENV_FILE" ]]; then
+  set -a
+  source "$ENV_FILE"
+  set +a
+fi
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec java ${JAVA_OPTS:-} -jar "$DIR/target/devtools-mcp-server.jar" "$@"
